@@ -1,0 +1,10 @@
+{
+  "name": "csa-website-redesign",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preview": "node work/serve.mjs",
+    "build": "node work/build.mjs",
+    "check": "node --check dist/app.js && node work/verify.mjs"
+  }
+}

@@ -1,0 +1,12 @@
+const menu=document.querySelector('.menu'),nav=document.querySelector('.nav');
+const sponsorPause=document.querySelector('.sponsor-pause');
+if(sponsorPause)sponsorPause.addEventListener('click',()=>{const paused=sponsorPause.getAttribute('aria-pressed')!=='true';sponsorPause.setAttribute('aria-pressed',String(paused));sponsorPause.textContent=paused?'Resume sponsor rotation':'Pause sponsor rotation';sponsorPause.closest('.sponsor-bar').classList.toggle('paused',paused)});
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}});
+const dialog=document.querySelector('dialog'),full=dialog.querySelector('img');
+document.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{full.src=b.dataset.photo;full.alt=b.querySelector('img')?.alt||b.getAttribute('aria-label')||'Original CSA event poster';dialog.showModal()}));
+dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const form=document.querySelector('.search');
+if(form)form.addEventListener('submit',e=>{e.preventDefault();const q=document.querySelector('#site-search').value.trim().toLowerCase();const results=document.querySelector('.search-results');results.replaceChildren();const matches=q?window.csaSearch.filter(item=>item.join(' ').toLowerCase().includes(q)):[];document.querySelector('#search-status').textContent=q?`${matches.length} result${matches.length===1?'':'s'} found.`:'Enter a word or name to search.';for(const item of matches){const a=document.createElement('a');a.href=item[1];a.textContent=item[0];results.append(a)}});
