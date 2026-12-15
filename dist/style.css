@@ -5,3 +5,5 @@
 
 .hero h1{font-family:"Segoe UI",Arial,sans-serif;font-size:clamp(2.25rem,4.4vw,3.6rem);font-weight:600;line-height:1.16;letter-spacing:-.035em}.hero h1 em{font-style:normal;font-weight:600}
 
+
+.upcoming-event{align-items:start;padding:32px 0 45px;gap:45px}.upcoming-event h3{font-size:clamp(1.8rem,3vw,2.4rem)}.event-subtitle{color:var(--red);font-size:1.1rem}.banquet-poster{display:block;width:100%;max-width:440px;justify-self:center}.banquet-poster img{display:block;width:100%;height:auto;object-fit:contain}.past-events-heading{margin:0 0 25px}@media(max-width:760px){.upcoming-event{gap:28px}.banquet-poster{max-width:440px}}
